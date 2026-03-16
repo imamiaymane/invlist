@@ -11,12 +11,15 @@ export default async function handler(req, res) {
   }
 
   try {
-    const response = await fetch(`${process.env.SUPABASE_URL}/rest/v1/guests?select=id,name,email,phone,created_at&order=created_at.desc`, {
-      headers: {
-        apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`
+    const response = await fetch(
+      `${process.env.SUPABASE_URL}/rest/v1/guests?select=id,name,email,phone&order=id.desc`,
+      {
+        headers: {
+          apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`
+        }
       }
-    });
+    );
 
     const data = await response.json();
 
