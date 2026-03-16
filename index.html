@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOEL Dashboard</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="./logo.png">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="dashboard-shell" aria-hidden="true">
+  <div class="dashboard-glow dashboard-glow-left"></div>
+  <div class="dashboard-glow dashboard-glow-right"></div>
+</div>
+
+<main class="dashboard-page">
+  <section class="dashboard-app" id="dashboardApp">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">MOEL Admin</p>
+        <h2>Gästeliste</h2>
+        <p class="dashboard-subtitle">Live-Ansicht der bestätigten Registrierungen.</p>
+      </div>
+      <div class="dashboard-actions">
+        <button type="button" class="secondary-button" id="refreshButton">Aktualisieren</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid">
+      <article class="stat-card">
+        <span class="stat-label">Gesamt</span>
+        <strong id="totalGuests">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Mit Telefon</span>
+        <strong id="guestsWithPhone">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Neueste Anmeldung</span>
+        <strong id="latestGuest">-</strong>
+      </article>
+    </section>
+
+    <section class="toolbar">
+      <div class="search-field">
+        <label for="searchGuests">Suchen</label>
+        <input id="searchGuests" type="search" placeholder="Name, E-Mail oder Telefonnummer">
+      </div>
+      <p id="dashboardStatus" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="table-card">
+      <div class="table-head">
+        <span>Name</span>
+        <span>E-Mail</span>
+        <span>Telefon</span>
+        <span>Registriert</span>
+      </div>
+      <div id="guestTable" class="table-body"></div>
+      <p id="emptyState" class="empty-state hidden">Keine Registrierungen gefunden.</p>
+    </section>
+  </section>
+</main>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>
